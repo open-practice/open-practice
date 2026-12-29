@@ -1,3 +1,4 @@
+import {claimLearnerShell,provisionLearnerShells,poolCount,seedDemoLearner} from './tenants.mjs';
 const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const reply=(body,status=200,extra={})=>new Response(JSON.stringify(body),{status,headers:{...headers,...extra}});
 const hex=bytes=>Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
@@ -26,8 +27,8 @@ export async function accountAPI(request,env){
   const b=await readJSON(request,4000);const username=String(b.username||'').trim().toLowerCase();
   if(!/^[a-z0-9_-]{3,32}$/.test(username)||typeof b.password!=='string'||b.password.length<12||b.password.length>128)return reply({error:'Use a 3–32 character username (letters, numbers, _ or -) and a password of 12–128 characters.'},400);
   if(b.consent!==true||b.adult!==true)return reply({error:'Accept account storage and learning-event collection to register.'},400);
-  const id=crypto.randomUUID(),salt=randomToken(),recovery=randomToken();
-  try{await db.prepare('INSERT INTO learners(id,username,salt,password_hash,recovery_hash,created_at) VALUES(?,?,?,?,?,?)').bind(id,username,salt,await passwordHash(b.password,salt),await digest(recovery),Date.now()).run()}catch{return reply({error:'Username unavailable or registration failed.'},409)}
+  let id=crypto.randomUUID();const salt=randomToken(),recovery=randomToken(),pwHash=await passwordHash(b.password,salt),recHash=await digest(recovery);
+  try{const claim=await claimLearnerShell(db,{username,salt,passwordHash:pwHash,recoveryHash:recHash,now:Date.now()});if(claim.ok)id=claim.learner.id;else if(claim.reason==='pool_empty')await db.prepare('INSERT INTO learners(id,username,salt,password_hash,recovery_hash,created_at) VALUES(?,?,?,?,?,?)').bind(id,username,salt,pwHash,recHash,Date.now()).run();else throw Error('username_taken')}catch{return reply({error:'Username unavailable or registration failed.'},409)}
   return reply({learner:{id,username},recoveryCode:recovery,notice:'Save this recovery code privately. It is shown once; no email recovery is configured.'},201,{'Set-Cookie':await session(db,{id})});
  }
  if(path==='/api/account/login'&&request.method==='POST'){
@@ -45,7 +46,15 @@ export async function accountAPI(request,env){
   await db.batch([db.prepare('UPDATE learners SET salt = ?, password_hash = ?, recovery_hash = ? WHERE id = ?').bind(salt,await passwordHash(b.password,salt),await digest(recovery),row.id),db.prepare('DELETE FROM sessions WHERE learner_id = ?').bind(row.id)]);
   return reply({learner:{id:row.id,username:row.username},recoveryCode:recovery},200,{'Set-Cookie':await session(db,row)});
  }
- if(!user)return reply({error:'Sign in first'},401);
+ if(path.startsWith('/api/account/admin/tenant-pool/')){
+  const supplied=request.headers.get('Authorization')?.replace(/^Bearer /,'')||'';
+  if(!env.GROWTH_ADMIN_KEY||!equal(supplied,env.GROWTH_ADMIN_KEY))return reply({error:'Operator authorization required.'},401);
+  if(path==='/api/account/admin/tenant-pool/provision'&&request.method==='POST'){const b=await readJSON(request,4000);return reply(await provisionLearnerShells(db,{count:Math.max(1,Math.min(200,Number(b.count)||25))}))}
+  if(path==='/api/account/admin/tenant-pool/counts'&&request.method==='GET'){const demo=await db.prepare("SELECT COUNT(*) AS n FROM learners WHERE pool_state='demo-seed'").first();const real=await db.prepare("SELECT COUNT(*) AS n FROM learners WHERE COALESCE(pool_state,'')<>'unclaimed'").first();return reply({pool:await poolCount(db),demoSeed:demo?.n||0,learners:real?.n||0})}
+  if(path==='/api/account/admin/tenant-pool/demo-seed'&&request.method==='POST'){const b=await readJSON(request,4000);const uname=String(b.username||'').trim().toLowerCase(),dpw=String(b.password||'');if(!/^[a-z0-9_-]{3,32}$/.test(uname)||dpw.length<12||dpw.length>128)return reply({error:'Demo username (3-32) and password (12-128) required.'},400);const ex=await db.prepare('SELECT id,pool_state FROM learners WHERE username = ?').bind(uname).first();const dsalt=randomToken(),dhp=await passwordHash(dpw,dsalt),dhr=await digest(randomToken());if(ex&&ex.pool_state==='demo-seed'){await db.prepare("UPDATE learners SET salt=?,password_hash=?,recovery_hash=? WHERE id=?").bind(dsalt,dhp,dhr,ex.id).run();return reply({ok:true,restamped:true,learnerId:ex.id,username:uname})}if(ex)return reply({error:'Username already taken by a real learner.'},409);return reply(await seedDemoLearner(db,{id:crypto.randomUUID(),username:uname,salt:dsalt,passwordHash:dhp,recoveryHash:dhr}))}
+  return reply({error:'Not found'},404);
+ }
+if(!user)return reply({error:'Sign in first'},401);
  if(path==='/api/account/logout'&&request.method==='POST'){
   const token=request.headers.get('cookie')?.match(/__Host-op_session=([a-f0-9]{64})/)?.[1];if(token)await db.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await digest(token)).run();return reply({ok:true},200,{'Set-Cookie':'__Host-op_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0'});
  }

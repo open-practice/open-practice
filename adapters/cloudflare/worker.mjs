@@ -2,6 +2,8 @@ import {growthAPI} from '../../packages/growth/api.mjs';
 import {database} from './database.mjs';
 export {LearnerDatabase} from './database.mjs';
 import {accountAPI} from '../../packages/accounts/api.mjs';
+import {randomToken,passwordHash,digest} from '../../packages/accounts/api.mjs';
+import {reapLearnerShells,resetDemoShowcase} from '../../packages/accounts/tenants.mjs';
 import {practiceAPI} from '../../packages/ai/practice.mjs';
 import {createAPI} from '../../packages/core/api.mjs';
 import {REDIRECTS} from '../../packages/core/redirects.mjs';
@@ -9,7 +11,7 @@ export default {async scheduled(event,env){const db=database(env);
  // 2026-12-29 certification: the outreach engine (hourly sends/reply reads + daily discovery)
  // was removed; the 03:00 UTC job below is retention cleanup only.
  if(new Date(event?.scheduledTime||Date.now()).getUTCHours()!==3)return;
- if(db)await db.batch([db.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(Date.now()),db.prepare('DELETE FROM learning_events WHERE created_at < ?').bind(Date.now()-90*86400000),db.prepare('DELETE FROM growth_events WHERE created_at < ?').bind(Date.now()-90*86400000),db.prepare('DELETE FROM growth_optouts WHERE expires_at < ?').bind(Date.now())]);},async fetch(request,env){
+ if(db)await db.batch([db.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(Date.now()),db.prepare('DELETE FROM learning_events WHERE created_at < ?').bind(Date.now()-90*86400000),db.prepare('DELETE FROM growth_events WHERE created_at < ?').bind(Date.now()-90*86400000),db.prepare('DELETE FROM growth_optouts WHERE expires_at < ?').bind(Date.now())]);await reapLearnerShells(db,{});const demo=await db.prepare("SELECT id,username FROM learners WHERE pool_state='demo-seed' LIMIT 1").first();if(demo){await resetDemoShowcase(db,{learnerId:demo.id});if(env.DEMO_SEED_USERNAME&&env.DEMO_SEED_PASSWORD&&String(env.DEMO_SEED_USERNAME).trim().toLowerCase()===demo.username){const dsalt=randomToken();await db.prepare("UPDATE learners SET salt=?,password_hash=?,recovery_hash=? WHERE id=? AND pool_state='demo-seed'").bind(dsalt,await passwordHash(String(env.DEMO_SEED_PASSWORD),dsalt),await digest(randomToken()),demo.id).run()}}},async fetch(request,env){
  // Redirect cleartext before routing; this does not repair a failed TLS handshake.
  {const url=new URL(request.url);if(url.protocol==='http:'){url.protocol='https:';return new Response(null,{status:301,headers:{Location:url.toString()}})}}
  env={...env}; // Keep request-scoped database adapters out of the shared binding object.

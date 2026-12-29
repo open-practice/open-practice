@@ -8,7 +8,10 @@ CREATE TABLE IF NOT EXISTS workspaces (learner_id TEXT NOT NULL REFERENCES learn
 CREATE TABLE IF NOT EXISTS learning_events (id TEXT PRIMARY KEY, learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE, event TEXT NOT NULL, course_id TEXT NOT NULL, created_at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS events_date ON learning_events(created_at);`;
 export class LearnerDatabase {
- constructor(ctx){this.ctx=ctx;this.sql=ctx.storage.sql;this.sql.exec(schema);this.sql.exec(growthSchema)}
+ constructor(ctx){this.ctx=ctx;this.sql=ctx.storage.sql;this.sql.exec(schema);this.sql.exec(growthSchema);
+  const pc=new Set(this.sql.exec('PRAGMA table_info(learners)').toArray().map(r=>r.name));
+  for(const [c,ddl] of [['pool_state',"ALTER TABLE learners ADD COLUMN pool_state TEXT NOT NULL DEFAULT ''"],['pool_tier',"ALTER TABLE learners ADD COLUMN pool_tier TEXT NOT NULL DEFAULT ''"],['pool_precreated_at','ALTER TABLE learners ADD COLUMN pool_precreated_at INTEGER NOT NULL DEFAULT 0']])if(!pc.has(c))this.sql.exec(ddl);
+  this.sql.exec('CREATE INDEX IF NOT EXISTS idx_learners_pool ON learners(pool_state, pool_tier, created_at)')}
  async fetch(request){
   try{
    const {statements}=await request.json();
