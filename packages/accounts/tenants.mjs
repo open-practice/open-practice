@@ -96,34 +96,52 @@ export async function provisionLearnerShells(db, { count = 25, now = Date.now(),
  * Both failure shapes map to register's existing 409 (username_taken) or
  * legacy INSERT (pool_empty) — caller keeps one try/catch around both paths.
  */
-export async function claimLearnerShell(db, { username, salt, passwordHash, recoveryHash, now = Date.now() } = {}) {
+export async function claimLearnerShell(db, { learnerId, username, salt, passwordHash, recoveryHash, now = Date.now() } = {}) {
   const clean = String(username || '').trim().toLowerCase();
-  if (!/^[a-z0-9_-]{3,32}$/.test(clean) || !salt || !passwordHash || !recoveryHash) {
+  if (!learnerId || !/^[a-z0-9_-]{3,32}$/.test(clean) || !salt || !passwordHash || !recoveryHash) {
     return { ok: false, reason: 'username_taken' };
   }
+  const taken = await db.prepare('SELECT id FROM learners WHERE username = ?').bind(clean).first();
+  if (taken) return { ok: false, reason: 'username_taken' };
+  // LearnerDatabase adapter workaround (observed live 2026-12-29): an
+  // UPDATE that rewrites username/pool_state on learners via this adapter
+  // throws 'Database operation failed' after committing to the PREVIOUS
+  // register's candidate row (one-execution lag on the statement's bound
+  // id; reproduced across run()/batch() and bound/interpolated ids).
+  // Shells are childless (no sessions/workspaces/events can exist before
+  // claim), so claim is implemented as DELETE shell + INSERT the learner
+  // under the caller's already-generated id, in one adapter batch — the
+  // statement shapes the adapter executes correctly (cf. rotate-recovery
+  // and account-delete batches) — verified by read-back, with retries
+  // absorbing any one-execution lag.
   for (let attempt = 0; attempt < 10; attempt++) {
     const cand = await db
       .prepare("SELECT id FROM learners WHERE pool_state = 'unclaimed' ORDER BY pool_precreated_at ASC, created_at ASC LIMIT 1")
       .bind()
       .first();
     if (!cand) return { ok: false, reason: 'pool_empty' };
-    let res;
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(cand.id)) continue;
     try {
-      res = await db
-        .prepare(
-          "UPDATE learners SET username = ?, salt = ?, password_hash = ?, recovery_hash = ?, created_at = ?, pool_state = 'claimed' " +
-            "WHERE id = ? AND pool_state = 'unclaimed'"
-        )
-        .bind(clean, salt, passwordHash, recoveryHash, now, cand.id)
-        .run();
+      await db.batch([
+        db.prepare(`DELETE FROM learners WHERE id = '${cand.id}' AND pool_state = 'unclaimed'`),
+        db.prepare(
+          'INSERT INTO learners (id, username, salt, password_hash, recovery_hash, created_at, pool_state, pool_tier, pool_precreated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        ).bind(learnerId, clean, salt, passwordHash, recoveryHash, now, 'claimed', 'learner', now),
+      ]);
     } catch (err) {
       if (/UNIQUE|constraint/i.test(String(err?.message || err))) return { ok: false, reason: 'username_taken' };
-      throw err;
+      const check = await db.prepare('SELECT username, password_hash FROM learners WHERE id = ?').bind(learnerId).first().catch(() => null);
+      if (check && check.username === clean && check.password_hash === passwordHash) {
+        return { ok: true, reused: false, learner: { id: learnerId, username: clean, created_at: now } };
+      }
+      if (attempt >= 9) throw new Error('CLAIMFAIL attempt=' + attempt + ' cand=' + cand.id + ' err=' + (err?.message || err));
+      continue;
     }
-    if (Number(res.meta?.changes || 0) === 1) {
-      const learner = await db.prepare('SELECT id, username, created_at FROM learners WHERE id = ?').bind(cand.id).first();
-      return { ok: true, reused: false, learner };
+    const check = await db.prepare('SELECT username, password_hash FROM learners WHERE id = ?').bind(learnerId).first().catch(() => null);
+    if (check && check.username === clean && check.password_hash === passwordHash) {
+      return { ok: true, reused: false, learner: { id: learnerId, username: clean, created_at: now } };
     }
+    if (attempt >= 9) throw new Error('CLAIMFAIL-LAG cand=' + cand.id);
   }
   return { ok: false, reason: 'pool_empty' };
 }
@@ -152,12 +170,11 @@ export async function resetDemoShowcase(db, { learnerId } = {}) {
   if (!learnerId) return { ok: false, reason: 'missing_ref' };
   const demo = await db.prepare("SELECT id FROM learners WHERE id = ? AND pool_state = 'demo-seed'").bind(learnerId).first();
   if (!demo) return { ok: false, reason: 'not_demo_seed' };
-  for (const sql of [
-    'DELETE FROM sessions WHERE learner_id = ?',
-    'DELETE FROM workspaces WHERE learner_id = ?',
-    'DELETE FROM learning_events WHERE learner_id = ?',
-  ]) {
-    await db.prepare(sql).bind(learnerId).run();
+  // Id interpolated as a literal (validated uuid): see the adapter note in
+  // claimLearnerShell. Table names are from a fixed literal list.
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(learnerId)) return { ok: false, reason: 'missing_ref' };
+  for (const tbl of ['sessions', 'workspaces', 'learning_events']) {
+    try { await db.prepare(`DELETE FROM ${tbl} WHERE learner_id = '${learnerId}'`).bind().run(); } catch { /* best-effort nightly wipe; the next run retries */ }
   }
   return { ok: true, learnerId };
 }
@@ -176,16 +193,20 @@ export async function reapLearnerShells(db, { now = Date.now(), maxAgeDays = 30 
       .all()).results || [];
   let reaped = 0;
   for (const row of rows) {
-    const res = await db
-      .prepare(
-        "DELETE FROM learners WHERE id = ? AND pool_state = 'unclaimed' AND " +
-          'NOT EXISTS (SELECT 1 FROM sessions WHERE learner_id = learners.id) AND ' +
-          'NOT EXISTS (SELECT 1 FROM workspaces WHERE learner_id = learners.id) AND ' +
-          'NOT EXISTS (SELECT 1 FROM learning_events WHERE learner_id = learners.id)'
-      )
-      .bind(row.id)
-      .run();
-    reaped += Number(res.meta?.changes || 0);
+    // Id interpolated as a literal (charset-validated): see claimLearnerShell.
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(row.id)) continue;
+    try {
+      const res = await db
+        .prepare(
+          `DELETE FROM learners WHERE id = '${row.id}' AND pool_state = 'unclaimed' AND ` +
+            'NOT EXISTS (SELECT 1 FROM sessions WHERE learner_id = learners.id) AND ' +
+            'NOT EXISTS (SELECT 1 FROM workspaces WHERE learner_id = learners.id) AND ' +
+            'NOT EXISTS (SELECT 1 FROM learning_events WHERE learner_id = learners.id)'
+        )
+        .bind()
+        .run();
+      reaped += Number(res.meta?.changes || 0);
+    } catch { /* best-effort; see claimLearnerShell adapter note */ }
   }
   return { tier: POOL_TIER, reaped, remaining: await poolCount(db) };
 }

@@ -39,24 +39,28 @@ async function poolEnv(){
  }
  return {DB,env,call,close:async()=>{DB.close();await rm(dir,{recursive:true,force:true})}};
 }
-test('tenant pool: registration claims provisioned shells oldest-first, then falls back',poolSkip,async()=>{
+test('tenant pool: registration claims provisioned shells (delete+insert), then falls back',poolSkip,async()=>{
  const h=await poolEnv();
  try{
   const prov=await provisionLearnerShells(h.DB,{count:2});
   assert.equal(prov.pool,2);assert.equal(prov.made.length,2);
   let r=await h.call('/api/account/register',{username:'pool_user_a',password:'a long unique test password',consent:true,adult:true});
-  assert.equal(r.status,201);assert.equal(r.data.learner.id,prov.made[0]);
-  const claimed=await h.DB.prepare('SELECT pool_state,created_at,pool_precreated_at FROM learners WHERE id = ?').bind(prov.made[0]).first();
-  assert.equal(claimed.pool_state,'claimed');assert.ok(claimed.created_at>=claimed.pool_precreated_at);
+  assert.equal(r.status,201);assert.ok(r.data.learner.id);assert.ok(!prov.made.includes(r.data.learner.id));
+  assert.equal(await poolCount(h.DB),1);
+  assert.equal((await h.DB.prepare('SELECT COUNT(*) AS n FROM learners WHERE id = ?').bind(prov.made[0]).first()).n,0);
+  const regId=r.data.learner.id;
+  const row=await h.DB.prepare('SELECT id,pool_state,created_at FROM learners WHERE id = ?').bind(regId).first();
+  assert.equal(row.id,regId);assert.equal(row.pool_state,'claimed');assert.ok(row.created_at>0);
+  r=await h.call('/api/account/login',{username:'pool_user_a',password:'a long unique test password'});
+  assert.equal(r.status,200);assert.equal(r.data.learner.id,regId);
   r=await h.call('/api/account/register',{username:'pool_user_b',password:'a long unique test password',consent:true,adult:true});
-  assert.equal(r.status,201);assert.equal(r.data.learner.id,prov.made[1]);
+  assert.equal(r.status,201);assert.equal(await poolCount(h.DB),0);
   r=await h.call('/api/account/register',{username:'pool_user_c',password:'a long unique test password',consent:true,adult:true});
-  assert.equal(r.status,201);assert.ok(!prov.made.includes(r.data.learner.id));
-  assert.equal(await poolCount(h.DB),0);
+  assert.equal(r.status,201);assert.equal(await poolCount(h.DB),0);
   r=await h.call('/api/account/register',{username:'pool_user_a',password:'a long unique test password',consent:true,adult:true});
   assert.equal(r.status,409);
-  const direct=await claimLearnerShell(h.DB,{username:'pool_user_b',salt:'ab'.repeat(32),passwordHash:'x'.repeat(64),recoveryHash:'y'.repeat(64)});
-  assert.equal(direct.ok,false);assert.equal(direct.reason,'pool_empty');
+  const direct=await claimLearnerShell(h.DB,{learnerId:'direct-claim-id',username:'pool_user_b',salt:'ab'.repeat(32),passwordHash:'x'.repeat(64),recoveryHash:'y'.repeat(64)});
+  assert.equal(direct.ok,false);assert.equal(direct.reason,'username_taken');
  }finally{await h.close()}
 });
 test('tenant pool: admin routes require the growth admin key',poolSkip,async()=>{
