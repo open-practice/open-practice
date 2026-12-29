@@ -1,4 +1,3 @@
-import {outreachAPI} from '../../packages/outreach/api.mjs';
 import {growthAPI} from '../../packages/growth/api.mjs';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
@@ -26,7 +25,7 @@ http.createServer(async(req,res)=>{try{
   headers.set('x-internal-client-ip',req.socket.remoteAddress||'unknown');headers.set('CF-Connecting-IP',req.socket.remoteAddress||'unknown');
   let bytes=0;const parts=[];for await(const part of req){bytes+=part.length;if(bytes>180000){res.writeHead(413);res.end('{"error":"Request too large"}');return}parts.push(part)}
   const request=new Request(url,{method:req.method,headers,...(['POST','PUT','DELETE'].includes(req.method)?{body:Buffer.concat(parts)}:{})});
-  let r;try{r=url.pathname.startsWith('/api/outreach/')?await outreachAPI(request,env):url.pathname.startsWith('/api/growth/')?await growthAPI(request,env):url.pathname.startsWith('/api/account/')||['/api/workspaces','/api/events'].includes(url.pathname)?await accountAPI(request,env):url.pathname==='/api/practice'?await practiceAPI(request,env):await api(request,env)}catch{r=Response.json({error:'Request could not be processed.'},{status:400})}
+  let r;try{r=url.pathname.startsWith('/api/growth/')?await growthAPI(request,env):url.pathname.startsWith('/api/account/')||['/api/workspaces','/api/events'].includes(url.pathname)?await accountAPI(request,env):url.pathname==='/api/practice'?await practiceAPI(request,env):await api(request,env)}catch{r=Response.json({error:'Request could not be processed.'},{status:400})}
   res.writeHead(r.status,Object.fromEntries(r.headers));res.end(await r.text());return;
  }
  if(REDIRECTS[url.pathname]){res.writeHead(301,{Location:REDIRECTS[url.pathname]});res.end();return}

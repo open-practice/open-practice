@@ -1,5 +1,3 @@
-import {outreachAPI,runOutreach} from '../../packages/outreach/api.mjs';
-import {outreachHourly} from '../../packages/outreach/v2.mjs';
 import {growthAPI} from '../../packages/growth/api.mjs';
 import {database} from './database.mjs';
 export {LearnerDatabase} from './database.mjs';
@@ -8,17 +6,16 @@ import {practiceAPI} from '../../packages/ai/practice.mjs';
 import {createAPI} from '../../packages/core/api.mjs';
 import {REDIRECTS} from '../../packages/core/redirects.mjs';
 export default {async scheduled(event,env){const db=database(env);
- // hourly cron (outreach v2): the cleanup, lead verification and discovery stay once a day at 03:00 UTC
- if(db)await outreachHourly({...env,DB:db}).catch(()=>{});
+ // 2026-12-29 certification: the outreach engine (hourly sends/reply reads + daily discovery)
+ // was removed; the 03:00 UTC job below is retention cleanup only.
  if(new Date(event?.scheduledTime||Date.now()).getUTCHours()!==3)return;
- if(db)await db.batch([db.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(Date.now()),db.prepare('DELETE FROM learning_events WHERE created_at < ?').bind(Date.now()-90*86400000),db.prepare('DELETE FROM growth_events WHERE created_at < ?').bind(Date.now()-90*86400000),db.prepare('DELETE FROM growth_optouts WHERE expires_at < ?').bind(Date.now())]);if(db)await runOutreach({...env,DB:db})},async fetch(request,env){
+ if(db)await db.batch([db.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(Date.now()),db.prepare('DELETE FROM learning_events WHERE created_at < ?').bind(Date.now()-90*86400000),db.prepare('DELETE FROM growth_events WHERE created_at < ?').bind(Date.now()-90*86400000),db.prepare('DELETE FROM growth_optouts WHERE expires_at < ?').bind(Date.now())]);},async fetch(request,env){
  // Redirect cleartext before routing; this does not repair a failed TLS handshake.
  {const url=new URL(request.url);if(url.protocol==='http:'){url.protocol='https:';return new Response(null,{status:301,headers:{Location:url.toString()}})}}
  env={...env}; // Keep request-scoped database adapters out of the shared binding object.
  env.DB=database(env);
  const path=new URL(request.url).pathname;
  try {
- if(path.startsWith('/api/outreach/'))return await outreachAPI(request,env);
  if(path.startsWith('/api/growth/'))return await growthAPI(request,env);
  if(path.startsWith('/api/account/')||path==='/api/workspaces'||path==='/api/events')return await accountAPI(request,env);
  if(path==='/api/practice')return await practiceAPI(request,env);

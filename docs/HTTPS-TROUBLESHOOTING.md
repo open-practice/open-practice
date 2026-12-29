@@ -32,4 +32,4 @@ For Windows, `scripts/diagnose-windows-https.ps1` prints basic non-secret diagno
 
 ## Automation scope
 
-At the initial HTTPS diagnosis the schedule performed retention cleanup only. Release 0.9.0 adds bounded daily organisational-contact research to that existing 03:00 UTC job, with invitation sending separately disabled because live Gmail authentication was rejected. New search results are unreviewed research, not automatic recipients. See [acquisition operations](acquisition-operations.md) for caps, source checks and current switches. TLS checks do not certify those business functions. No outreach messages were sent during the HTTPS diagnosis.
+At the initial HTTPS diagnosis the schedule performed retention cleanup only. Release 0.9.0 added bounded daily organisational-contact research to that existing 03:00 UTC job, with invitation sending separately disabled because live Gmail authentication was rejected; that research/sending engine was removed entirely on 2026-12-29 (outreach-free certification), leaving retention cleanup only. TLS checks do not certify those business functions.

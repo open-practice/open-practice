@@ -45,11 +45,7 @@
     "CLOUDFLARE_MODEL": "",
     "POLLINATIONS_MODEL": "",
     "APPROVED_MODELS": "groq:openai/gpt-oss-20b",
-    "DB_OBJECT_ID": "",
-    "OUTREACH_ENABLED": "true",
-    "OUTREACH_SEND_ENABLED": "true",
-    "OUTREACH_DAILY": "50",
-    "POSTAL_ADDRESS": "Jacaranda Labs, P.O. Box 900, Bulawayo, Zimbabwe"
+    "DB_OBJECT_ID": ""
   },
   "durable_objects": {
     "bindings": [
