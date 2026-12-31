@@ -50,3 +50,15 @@
 {"ts": "2026-12-31T20:35:36Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-09", "reason": "card awaiting commit"}
 {"ts": "2026-12-31T20:35:36Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-10", "reason": "card awaiting commit"}
 {"ts": "2026-12-31T20:35:36Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-11", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-00", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-01", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-02", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-03", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-04", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-05", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-06", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-07", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-08", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-09", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-10", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-11", "reason": "card awaiting commit"}
