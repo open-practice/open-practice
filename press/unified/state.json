@@ -2,5 +2,33 @@
  "press_pointer": 1,
  "buffer_channels": {
   "pinterest": "6af0c57162b70b94b0c2a2c1"
- }
+ },
+ "interact_done": {
+  "bluesky:reply:at://did:plc:rzczjdkrayhkpbwxkdo7bnec/app.bsky.feed.post/3n5rl36okri2w": "2026-12-31T21:44:21Z",
+  "bluesky:followback:did:plc:kgixodvna2tv6p3btzgvzg64": "2026-12-31T21:44:21Z",
+  "bluesky:reply:at://did:plc:qvrafw6yyrqrmrlzmkixzpih/app.bsky.feed.post/3n5ockjjevc2z": "2026-12-31T21:44:22Z",
+  "bluesky:reply:at://did:plc:fdiybiie3iwe2bk6ixwurjow/app.bsky.feed.post/3n5hngmq4dk2w": "2026-12-31T21:44:22Z",
+  "bluesky:reply:at://did:plc:qvrafw6yyrqrmrlzmkixzpih/app.bsky.feed.post/3n5edy2xotv2z": "2026-12-31T21:44:23Z",
+  "bluesky:followback:did:plc:evbijfe2rj2gktp43srl5ltz": "2026-12-31T21:44:23Z",
+  "bluesky:reply:at://did:plc:rzczjdkrayhkpbwxkdo7bnec/app.bsky.feed.post/3n4vlvlwwt62w": "2026-12-31T21:44:24Z",
+  "bluesky:reply:at://did:plc:p6yphn2qeeeop7mzhlkap6pd/app.bsky.feed.post/3n4mtxj62rk23": "2026-12-31T21:44:24Z",
+  "bluesky:reply:at://did:plc:qvrafw6yyrqrmrlzmkixzpih/app.bsky.feed.post/3n4m4lok3n32m": "2026-12-31T21:44:25Z",
+  "mastodon:followback:116035963797852564": "2026-12-31T21:44:27Z",
+  "mastodon:followback:117760244299674963": "2026-12-31T21:44:27Z",
+  "mastodon:followback:116305209604301563": "2026-12-31T21:44:27Z",
+  "mastodon:followback:117615282912642552": "2026-12-31T21:44:28Z",
+  "nostr:reply:6031066718afa5703d40a1b67dc044d047a0b6c17f823be8f0fdd561a3e69668": "2026-12-31T21:44:31Z",
+  "nostr:reply:5fc26746b9ef187185713e0eedb89d571e94de675a961b728d935f41b2331d3d": "2026-12-31T21:44:31Z",
+  "nostr:reply:cbaf71688bc1d8e3bf7646d62e2896b9a8b3b3b92d974fa3fe7254529ce61ff2": "2026-12-31T21:44:32Z",
+  "nostr:reply:b2b2ef2f0ae3fcb043dc314943712d483796aaf6dfc53e197c9b1cbc40160d71": "2026-12-31T21:44:33Z",
+  "nostr:reply:ffea2dc89e2d5976c6bb0c427df7f9b41e8ebca6e3268ab742ce2354c8d1a022": "2026-12-31T21:44:33Z",
+  "bluesky:comment:at://did:plc:szqqfte2kahcjowpliqvijfj/app.bsky.feed.post/3n5b6uhenk22o": "2026-12-31T21:44:35Z",
+  "bluesky:comment:at://did:plc:2h4y5ykx357jyqzxxbqozmea/app.bsky.feed.post/3n55inaynhs2x": "2026-12-31T21:44:35Z",
+  "bluesky:comment:at://did:plc:hfpyt34rpiwjnz2bkflp2rra/app.bsky.feed.post/3n4z63m7dic2j": "2026-12-31T21:44:36Z",
+  "whop:whoppost:20261231": "2026-12-31T21:44:36Z"
+ },
+ "interact_attempts": {},
+ "whop_own_posts": [
+  "post_1CiaXyYhwQSs2qTeG7BCiU"
+ ]
 }
