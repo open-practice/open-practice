@@ -13,5 +13,9 @@
   "It is independent, non-degree and non-accredited, built for working practitioners.",
   "One portable repository with no runtime package dependencies."
  ],
- "hashtags": []
+ "hashtags": [],
+ "secret_prefixes": [
+  "OP",
+  "OPENPRACTICE"
+ ]
 }
