@@ -62,3 +62,27 @@
 {"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-09", "reason": "card awaiting commit"}
 {"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-10", "reason": "card awaiting commit"}
 {"ts": "2026-12-31T20:35:58Z", "event": "skip", "mode": "queue", "rail": "buffer", "item": "pin-auto-11", "reason": "card awaiting commit"}
+{"ts": "2026-12-31T20:37:41Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-00", "hash": "3edd08127e420c3298dabd2a"}
+{"ts": "2026-12-31T20:37:42Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-00", "hash": "3edd08127e420c3298dabd2a", "status": "published", "ref": {"id": "6b36bd161ce30ac4b7ac9864", "url": ""}, "detail": "ok"}
+{"ts": "2026-12-31T20:37:42Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-01", "hash": "00d11d0f2b1f8e0283bbb56a"}
+{"ts": "2026-12-31T20:37:44Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-01", "hash": "00d11d0f2b1f8e0283bbb56a", "status": "published", "ref": {"id": "6b36bd17bb0f54f22d12d7a6", "url": ""}, "detail": "ok"}
+{"ts": "2026-12-31T20:37:44Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-02", "hash": "5d983c01665921408c73c84e"}
+{"ts": "2026-12-31T20:37:45Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-02", "hash": "5d983c01665921408c73c84e", "status": "published", "ref": {"id": "6b36bd18bb0f54f22d12d7a8", "url": ""}, "detail": "ok"}
+{"ts": "2026-12-31T20:37:45Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-03", "hash": "9ab28ef33be9081caf9bd3e9"}
+{"ts": "2026-12-31T20:37:45Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-03", "hash": "9ab28ef33be9081caf9bd3e9", "status": "published", "ref": {"id": "6b36bd192d966fc1e36350d8", "url": ""}, "detail": "ok"}
+{"ts": "2026-12-31T20:37:45Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-04", "hash": "f594b050b4cc4241694037e5"}
+{"ts": "2026-12-31T20:37:46Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-04", "hash": "f594b050b4cc4241694037e5", "status": "published", "ref": {"id": "6b36bd1a5871fb99d510c602", "url": ""}, "detail": "ok"}
+{"ts": "2026-12-31T20:37:46Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-05", "hash": "01afb19c0f46849edb8e0231"}
+{"ts": "2026-12-31T20:37:47Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-05", "hash": "01afb19c0f46849edb8e0231", "status": "published", "ref": {"id": "6b36bd1b897ea2906644e2b2", "url": ""}, "detail": "ok"}
+{"ts": "2026-12-31T20:37:47Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-06", "hash": "a7126617bd421359137eeed4"}
+{"ts": "2026-12-31T20:37:47Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-06", "hash": "a7126617bd421359137eeed4", "status": "published", "ref": {"id": "6b36bd1b1ce30ac4b7ac98fb", "url": ""}, "detail": "ok"}
+{"ts": "2026-12-31T20:37:47Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-07", "hash": "d0285872af06b49603e9a0e6"}
+{"ts": "2026-12-31T20:37:48Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-07", "hash": "d0285872af06b49603e9a0e6", "status": "published", "ref": {"id": "6b36bd1b897ea2906644e2b5", "url": ""}, "detail": "ok"}
+{"ts": "2026-12-31T20:37:48Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-08", "hash": "bdd3aaafe0ab6bafb4074203"}
+{"ts": "2026-12-31T20:37:48Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-08", "hash": "bdd3aaafe0ab6bafb4074203", "status": "published", "ref": {"id": "6b36bd1c897ea2906644e2b6", "url": ""}, "detail": "ok"}
+{"ts": "2026-12-31T20:37:48Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-09", "hash": "6d1781488993ba0a438ed64f"}
+{"ts": "2026-12-31T20:37:48Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-09", "hash": "6d1781488993ba0a438ed64f", "status": "published", "ref": {"id": "6b36bd1c1ce30ac4b7ac9906", "url": ""}, "detail": "ok"}
+{"ts": "2026-12-31T20:37:48Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-10", "hash": "35cdf034259c1ef56eb2e9ed"}
+{"ts": "2026-12-31T20:37:49Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-10", "hash": "35cdf034259c1ef56eb2e9ed", "status": "failed", "ref": {}, "detail": "LimitReachedError: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."}
+{"ts": "2026-12-31T20:37:49Z", "event": "intent", "mode": "queue", "rail": "buffer", "item": "pin-auto-11", "hash": "d2782eb4a416ef54af898914"}
+{"ts": "2026-12-31T20:37:49Z", "event": "result", "mode": "queue", "rail": "buffer", "item": "pin-auto-11", "hash": "d2782eb4a416ef54af898914", "status": "failed", "ref": {}, "detail": "LimitReachedError: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."}
