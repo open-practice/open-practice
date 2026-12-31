@@ -2,7 +2,7 @@
  "slug": "openpractice",
  "press_enabled": true,
  "engage_enabled": true,
- "queue_live": false,
+ "queue_live": true,
  "press_cadence_hours": 30,
  "engage_max_day": 6,
  "engage_min_gap_min": 90,
@@ -17,5 +17,6 @@
  "secret_prefixes": [
   "OP",
   "OPENPRACTICE"
- ]
+ ],
+ "repo": "open-practice/open-practice"
 }
