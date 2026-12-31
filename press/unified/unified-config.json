@@ -1,6 +1,6 @@
 {
  "slug": "openpractice",
- "press_enabled": false,
+ "press_enabled": true,
  "engage_enabled": true,
  "queue_live": false,
  "press_cadence_hours": 30,
