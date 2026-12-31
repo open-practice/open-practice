@@ -1,0 +1,151 @@
+{
+ "posts": {
+  "auto-00": {
+   "id": "auto-00",
+   "text": "Open Practice offers free practical AI engineering learning.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-01": {
+   "id": "auto-01",
+   "text": "It is independent, non-degree and non-accredited, built for working practitioners. If that sounds familiar, you're not alone.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-02": {
+   "id": "auto-02",
+   "text": "A small thing that makes a big difference: one portable repository with no runtime package dependencies.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-03": {
+   "id": "auto-03",
+   "text": "Open Practice offers free practical AI engineering learning. Small change, daily relief.",
+   "kind": "promo",
+   "link": "",
+   "card": ""
+  },
+  "auto-04": {
+   "id": "auto-04",
+   "text": "It is independent, non-degree and non-accredited, built for working practitioners. It quietly does the heavy lifting in the background.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-05": {
+   "id": "auto-05",
+   "text": "One portable repository with no runtime package dependencies. Worth saying out loud, because busy weeks hide it.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-06": {
+   "id": "auto-06",
+   "text": "Open Practice offers free practical AI engineering learning.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-07": {
+   "id": "auto-07",
+   "text": "It is independent, non-degree and non-accredited, built for working practitioners. If that sounds familiar, you're not alone.",
+   "kind": "promo",
+   "link": "",
+   "card": ""
+  },
+  "auto-08": {
+   "id": "auto-08",
+   "text": "A small thing that makes a big difference: one portable repository with no runtime package dependencies.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-09": {
+   "id": "auto-09",
+   "text": "Open Practice offers free practical AI engineering learning. Small change, daily relief.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-10": {
+   "id": "auto-10",
+   "text": "It is independent, non-degree and non-accredited, built for working practitioners. It quietly does the heavy lifting in the background.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-11": {
+   "id": "auto-11",
+   "text": "One portable repository with no runtime package dependencies. Worth saying out loud, because busy weeks hide it.",
+   "kind": "promo",
+   "link": "",
+   "card": ""
+  },
+  "auto-12": {
+   "id": "auto-12",
+   "text": "Open Practice offers free practical AI engineering learning.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-13": {
+   "id": "auto-13",
+   "text": "It is independent, non-degree and non-accredited, built for working practitioners. If that sounds familiar, you're not alone.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-14": {
+   "id": "auto-14",
+   "text": "A small thing that makes a big difference: one portable repository with no runtime package dependencies.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-15": {
+   "id": "auto-15",
+   "text": "Open Practice offers free practical AI engineering learning. Small change, daily relief.",
+   "kind": "promo",
+   "link": "",
+   "card": ""
+  },
+  "auto-16": {
+   "id": "auto-16",
+   "text": "It is independent, non-degree and non-accredited, built for working practitioners. It quietly does the heavy lifting in the background.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  },
+  "auto-17": {
+   "id": "auto-17",
+   "text": "One portable repository with no runtime package dependencies. Worth saying out loud, because busy weeks hide it.",
+   "kind": "value",
+   "link": "",
+   "card": ""
+  }
+ },
+ "rotation": [
+  "auto-00",
+  "auto-01",
+  "auto-02",
+  "auto-03",
+  "auto-04",
+  "auto-05",
+  "auto-06",
+  "auto-07",
+  "auto-08",
+  "auto-09",
+  "auto-10",
+  "auto-11",
+  "auto-12",
+  "auto-13",
+  "auto-14",
+  "auto-15",
+  "auto-16",
+  "auto-17"
+ ],
+ "start_index": 0
+}
