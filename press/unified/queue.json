@@ -119,8 +119,9 @@
    "link": "",
    "image_url": "https://cdn.jsdelivr.net/gh/open-practice/open-practice@main/press/unified/cards/openpractice-83080dae33d2.png",
    "due": "2027-01-11T20:35:36Z",
-   "attempts": 2,
-   "last_error": "LimitReachedError: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+   "attempts": 0,
+   "last_error": "LimitReachedError: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed.",
+   "parked_until": "2027-01-01T22:03:38Z"
   },
   {
    "id": "pin-auto-11",
@@ -131,8 +132,9 @@
    "link": "",
    "image_url": "https://cdn.jsdelivr.net/gh/open-practice/open-practice@main/press/unified/cards/openpractice-3084ef098d52.png",
    "due": "2027-01-12T20:35:36Z",
-   "attempts": 2,
-   "last_error": "LimitReachedError: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed."
+   "attempts": 0,
+   "last_error": "LimitReachedError: Scheduled posts limit reached. You have 10 scheduled posts out of 10 allowed.",
+   "parked_until": "2027-01-01T22:03:38Z"
   }
  ]
 }
