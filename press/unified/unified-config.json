@@ -1,0 +1,17 @@
+{
+ "slug": "openpractice",
+ "press_enabled": false,
+ "engage_enabled": true,
+ "queue_live": false,
+ "press_cadence_hours": 30,
+ "engage_max_day": 6,
+ "engage_min_gap_min": 90,
+ "pixelfed_instance": "pixelfed.social",
+ "engage_card_url": "",
+ "facts": [
+  "Open Practice offers free practical AI engineering learning.",
+  "It is independent, non-degree and non-accredited, built for working practitioners.",
+  "One portable repository with no runtime package dependencies."
+ ],
+ "hashtags": []
+}
