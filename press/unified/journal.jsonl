@@ -6,3 +6,11 @@
 {"ts": "2026-12-31T16:40:52Z", "event": "result", "mode": "engage", "rail": "mastodon", "item": "post-1798735252", "hash": "bc41b9ff5d10cd864f8be2b4", "status": "parked", "ref": {}, "detail": "MASTODON_INSTANCE/TOKEN not set"}
 {"ts": "2026-12-31T16:40:52Z", "event": "intent", "mode": "engage", "rail": "nostr", "item": "post-1798735252", "hash": "70083739839b50bad59b0fa6"}
 {"ts": "2026-12-31T16:40:52Z", "event": "result", "mode": "engage", "rail": "nostr", "item": "post-1798735252", "hash": "70083739839b50bad59b0fa6", "status": "parked", "ref": {}, "detail": "NOSTR_SK/NOSTR_NSEC not set"}
+{"ts": "2026-12-31T16:54:07Z", "event": "intent", "mode": "engage", "rail": "pixelfed", "item": "post-1798736047", "hash": "fa46334c8632c021a3a0c92b"}
+{"ts": "2026-12-31T16:54:07Z", "event": "result", "mode": "engage", "rail": "pixelfed", "item": "post-1798736047", "hash": "fa46334c8632c021a3a0c92b", "status": "parked", "ref": {}, "detail": "PIXELFED_TOKEN not set"}
+{"ts": "2026-12-31T16:54:07Z", "event": "intent", "mode": "engage", "rail": "bluesky", "item": "post-1798736047", "hash": "6c0011d19619dce7c2caa3db"}
+{"ts": "2026-12-31T16:54:07Z", "event": "result", "mode": "engage", "rail": "bluesky", "item": "post-1798736047", "hash": "6c0011d19619dce7c2caa3db", "status": "parked", "ref": {}, "detail": "BSKY_ID/BSKY_PASS not set"}
+{"ts": "2026-12-31T16:54:07Z", "event": "intent", "mode": "engage", "rail": "mastodon", "item": "post-1798736047", "hash": "139f1a61ba37ca8d72b65817"}
+{"ts": "2026-12-31T16:54:07Z", "event": "result", "mode": "engage", "rail": "mastodon", "item": "post-1798736047", "hash": "139f1a61ba37ca8d72b65817", "status": "parked", "ref": {}, "detail": "MASTODON_INSTANCE/TOKEN not set"}
+{"ts": "2026-12-31T16:54:07Z", "event": "intent", "mode": "engage", "rail": "nostr", "item": "post-1798736047", "hash": "06128feca61913d9acb9e380"}
+{"ts": "2026-12-31T16:54:07Z", "event": "result", "mode": "engage", "rail": "nostr", "item": "post-1798736047", "hash": "06128feca61913d9acb9e380", "status": "parked", "ref": {}, "detail": "NOSTR_SK/NOSTR_NSEC not set"}
