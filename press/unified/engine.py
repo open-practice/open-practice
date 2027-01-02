@@ -257,11 +257,19 @@ class Rails:
             if isinstance(m2, dict) and m2.get("url"):
                 break
             time.sleep(1.5)
-        payload: dict = {"status": text, "media_ids[]": mid, "visibility": "public"}
+        # Pixelfed (Laravel) ignores a JSON "media_ids[]" string key and
+        # rejects the status as empty — form-encode like the Mastodon lane.
+        fields = [("status", text), ("visibility", "public"), ("media_ids[]", mid)]
         if reply_to:
-            payload["in_reply_to_id"] = reply_to
-        st, body_json = http_json("POST", f"https://{self.px_inst}/api/v1/statuses",
-                                  payload, {"Authorization": f"Bearer {self.px_token}"})
+            fields.append(("in_reply_to_id", reply_to))
+        st, raw = http("POST", f"https://{self.px_inst}/api/v1/statuses",
+                       urllib.parse.urlencode(fields, doseq=True).encode(),
+                       {"Authorization": f"Bearer {self.px_token}",
+                        "Content-Type": "application/x-www-form-urlencoded"})
+        try:
+            body_json = json.loads(raw.decode())
+        except Exception:
+            body_json = {}
         if st in (200, 201) and isinstance(body_json, dict) and body_json.get("id"):
             return "published", {"id": str(body_json["id"]), "url": body_json.get("url", "")}, "ok"
         if st in (200, 201):
